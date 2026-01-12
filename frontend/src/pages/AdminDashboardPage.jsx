@@ -3,7 +3,7 @@ import { useAuth } from '../contexts/useAuth';
 import axios from 'axios';
 
 export default function AdminDashboardPage() {
-  const { user } = useAuth();
+  const { user, update, deleteUser, getUser} = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -17,11 +17,9 @@ export default function AdminDashboardPage() {
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('http://localhost:5000/api/admin/users', {
-        headers: {
-          Authorization: `Bearer ${user.token}`
-        }
-      });
+
+      const res = await getUser({ user })
+
       setUsers(res.data);
       setError('');
     } catch (err) {
@@ -37,11 +35,8 @@ export default function AdminDashboardPage() {
     }
 
     try {
-      await axios.delete(`http://localhost:5000/api/admin/users/${userId}`, {
-        headers: {
-          Authorization: `Bearer ${user.token}`
-        }
-      });
+
+      await deleteUser({ userId, user})
       setUsers(users.filter(u => u._id !== userId));
       setError('');
     } catch (err) {
@@ -66,11 +61,7 @@ export default function AdminDashboardPage() {
         delete updateData.password; // Don't send empty password
       }
 
-      const res = await axios.put(`http://localhost:5000/api/admin/users/${userId}`, updateData, {
-        headers: {
-          Authorization: `Bearer ${user.token}`
-        }
-      });
+      const res = await update({userId, updateData, user})
 
       setUsers(users.map(u => u._id === userId ? res.data.user : u));
       setEditingUser(null);
@@ -96,12 +87,15 @@ export default function AdminDashboardPage() {
     );
   }
 
+  const captaliseName = (user.username).toString().slice(0, 1).toUpperCase() + (user.username).toString().slice(1)
+
   return (
     <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 bg-gray-50 dark:bg-gray-900 transition-colors">
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
         <div className="mb-8">
           <h1 className="text-4xl font-bold tracking-tight mb-2 text-gray-900 dark:text-gray-100">Admin Dashboard</h1>
+          <span className='text-black dark:text-white text-2xl font-bold'>Username: <span className='font-light'>{captaliseName}</span></span>
           <p className="text-lg text-gray-700 dark:text-gray-300">Manage users and their permissions</p>
         </div>
 

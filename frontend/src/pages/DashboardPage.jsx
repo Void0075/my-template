@@ -55,6 +55,7 @@ export default function DashboardPage() {
       <div className="max-w-4xl mx-auto">
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-8 transition-colors">
           <h1 className="text-4xl font-bold mb-4 text-gray-900 dark:text-gray-100">Dashboard</h1>
+          <span>Username: <span>{data?.username}</span></span>
           <p className="text-lg text-gray-700 dark:text-gray-300 mb-6">{data?.message}</p>
           
           <div className="mt-8 p-6 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600 transition-colors">

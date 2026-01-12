@@ -45,8 +45,50 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const update = async ({ userId, updateData, user}) => {
+    try {
+      const res = await axios.put(`http://localhost:5000/api/admin/users/${userId}`, updateData, {
+        headers: {
+          Authorization: `Bearer ${user.token}`
+        }
+      });
+
+      return res;
+    } catch (err) {
+      throw new Error(err.response?.data?.message || 'Registration failed');
+    }
+  }
+
+  const deleteUser = async ({ userId, user }) => {
+    try {
+      await axios.delete(`http://localhost:5000/api/admin/users/${userId}`, {
+        headers: {
+          Authorization: `Bearer ${user.token}`
+        }
+      });
+
+      return res;
+    } catch (err) {
+      throw new Error(err.response?.data?.message || 'Registration failed');
+    }
+  }
+
+  const getUser = async ({ user }) => {
+    try {
+      const res = await axios.get('http://localhost:5000/api/admin/users', {
+        headers: {
+          Authorization: `Bearer ${user.token}`
+        }
+      });
+
+      return res;
+    } catch (err) {
+      throw new Error(err.response?.data?.message || 'Registration failed');
+    }
+  }
+
   return (
-    <AuthContext.Provider value={{ user, login, logout, register, loading }}>
+    <AuthContext.Provider value={{ user, login, logout, register, update, deleteUser, getUser, loading }}>
       {children}
     </AuthContext.Provider>
   );

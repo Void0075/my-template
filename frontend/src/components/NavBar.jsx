@@ -47,7 +47,6 @@ export default function NavBar() {
           <div className="hidden md:flex items-center gap-4">
             {user ? (
               <>
-                <span className="text-sm font-semibold text-gray-900 dark:text-gray-100">User: {user.username}</span>
                 <button
                   onClick={logout}
                   className="px-4 py-2 text-sm font-medium rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 dark:focus:ring-gray-500"
@@ -140,9 +139,6 @@ export default function NavBar() {
             <div className="border-t border-gray-200 dark:border-gray-700 pt-3 mt-3">
               {user ? (
                 <>
-                  <span className="block text-sm font-semibold text-gray-900 dark:text-gray-100 py-2">
-                    User: {user.username}
-                  </span>
                   <button
                     onClick={() => {
                       logout();
