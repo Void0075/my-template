@@ -147,3 +147,5 @@ This project is for learning and development purposes.
 ## 👤 Author
 
 Sadiq Abbas
+
+---
