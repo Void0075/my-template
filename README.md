@@ -147,7 +147,3 @@ This project is for learning and development purposes.
 ## 👤 Author
 
 Sadiq Abbas
-
----
-
-If you need this README customized (Vite vs CRA, auth flow, deployment steps, etc.), feel free to ask 👍
